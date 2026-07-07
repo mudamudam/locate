@@ -1,0 +1,13 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "output": {
+        "db_number": 19,
+        "walk_angle": 0,
+        "extend_distance": 2,
+        "tilt_angle": 4
+    }
+}

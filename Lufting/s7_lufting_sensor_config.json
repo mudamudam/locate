@@ -1,0 +1,15 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+    "sensor": {
+        "inclinometer_x": 324,
+        "inclinometer_y": 326
+    },
+    "calculation": {
+        "angle_offset": 0
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+    "luft": {
+        "abs": 320,
+        "up_signal": {
+            "byte": 30,
+            "bit": 6
+        },
+        "down_signal": {
+            "byte": 30,
+            "bit": 7
+        }
+    },
+    "calculation": {
+        "single_luft": 8192,
+        "height_offset": 0,
+        "d_hook": 0.008
+    }
+}

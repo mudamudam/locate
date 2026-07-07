@@ -1,0 +1,19 @@
+# Nuitka 编译中间产物
+S7_main.build/
+S7_main.dist/
+S7_main.onefile-build/
+S7_main.bin
+
+# 运行时日志
+logs/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 打包时自动生成的目录（保留 release/ 作为部署目录）

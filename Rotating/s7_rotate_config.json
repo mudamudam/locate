@@ -1,0 +1,18 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+    "rotate": {
+        "abs": 316,
+        "extend_signal": {"byte": 21, "bit": 1},
+        "retract_signal": {"byte": 21, "bit": 2}
+    },
+    "calculation": {
+        "single_rotate": 8192,
+        "range_offset": 0,
+        "range_0_abs": 329047
+    }
+}
