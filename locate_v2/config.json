@@ -1,0 +1,9 @@
+{
+    "global_mode": "normal",
+
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    }
+}

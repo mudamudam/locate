@@ -1,0 +1,39 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+
+    "operation_mode": "debug",
+
+    "rotate": {
+        "abs": {"address": 316, "dtype": "dword"},
+        "extend_signal": {"address": {"byte": 21, "bit": 1}, "dtype": "bit"},
+        "retract_signal": {"address": {"byte": 21, "bit": 2}, "dtype": "bit"}
+    },
+
+    "output": {
+        "db_number": 30,
+        "range": {"address": 140, "dtype": "int"}
+    },
+
+    "rfid": {
+        "enabled": false,
+        "db_number": 30,
+        "byte_addr": {"address": 328, "dtype": "int"},
+        "mapping": {
+            "1": 0.0,
+            "2": 5.0,
+            "3": 10.0
+        }
+    },
+
+    "calculation": {
+        "single_rotate": 8192,
+        "lead": 1.81,
+        "range_offset": 0,
+        "range_0_abs": 329047
+    }
+}

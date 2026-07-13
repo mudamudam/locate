@@ -1,0 +1,42 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+
+    "operation_mode": "debug",
+
+    "chute": {
+        "abs": {"address": 324, "dtype": "dword"}
+    },
+
+    "output": {
+        "db_number": 30,
+        "position": {"address": 144, "dtype": "int"}
+    },
+
+    "rfid": {
+        "enabled": true,
+        "db_number": 30,
+        "byte_addr": {"address": 328, "dtype": "int"},
+        "mapping": {
+            "2056": 2.25,
+            "1799": 4.66,
+            "1542": 7.05,
+            "1285": 9.45,
+            "1028": 11.87,
+            "771": 14.25,
+            "514": 16.58,
+            "257": 19.02
+        }
+    },
+
+    "calculation": {
+        "single_rev": 8192,
+        "lead": 1.81,
+        "abs0": 0,
+        "position_offset": 0
+    }
+}

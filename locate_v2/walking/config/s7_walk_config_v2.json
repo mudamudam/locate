@@ -1,0 +1,57 @@
+{
+    "plc": {
+        "ip": "191.166.13.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+
+    "operation_mode": "debug",
+
+    "track_mode": "straight",
+
+    "output": {
+        "db_number": 30,
+        "distance": {"address": 138, "dtype": "int"},
+        "angle": {"address": 138, "dtype": "int"}
+    },
+
+    "walk": {
+        "abs": {"address": 312, "dtype": "dword"}
+    },
+
+    "rfid": {
+        "enabled": true,
+        "db_number": 30,
+        "byte_addr": {"address": 328, "dtype": "int"},
+        "mapping": {
+            "2056": 2.25,
+            "1799": 4.66,
+            "1542": 7.05,
+            "1285": 9.45,
+            "1028": 11.87,
+            "771": 14.25,
+            "514": 16.58,
+            "257": 19.02
+        }
+    },
+
+    "calculation": {
+        "single_walk": 8192,
+        "d_wheel": 0.62,
+        "abs0": 10958,
+
+        "straight": {
+            "total_length": 20,
+            "angle_max": 104,
+            "angle_min": 57
+        },
+
+        "arc": {
+            "arc_radius": 12.0,
+            "angle_max": 90,
+            "angle_min": 0,
+            "arc_start_angle": 0
+        }
+    }
+}

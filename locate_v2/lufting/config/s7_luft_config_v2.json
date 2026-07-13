@@ -1,0 +1,31 @@
+{
+    "plc": {
+        "ip": "191.166.11.10",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 30,
+
+    "operation_mode": "debug",
+
+    "luft": {
+        "abs": {"address": 320, "dtype": "dword"},
+        "up_signal": {"address": {"byte": 30, "bit": 6}, "dtype": "bit"},
+        "down_signal": {"address": {"byte": 30, "bit": 7}, "dtype": "bit"}
+    },
+
+    "output": {
+        "db_number": 30,
+        "angle": {"address": 142, "dtype": "int"}
+    },
+
+    "rfid": {
+        "enabled": false
+    },
+
+    "calculation": {
+        "single_luft": 8192,
+        "d_hook": 0.008,
+        "angle_offset": 0
+    }
+}
