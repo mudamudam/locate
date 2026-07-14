@@ -91,6 +91,7 @@ class RotateLocate:
         calc = config.get_calculation_config()
 
         self.single_rotate = calc.get('single_rotate', 4096)
+        self.lead = calc.get('lead', 1.81)
         self.range_offset = calc.get('range_offset', 0)
         self.range_0_abs = calc.get('range_0_abs', 329047)
 
@@ -100,7 +101,7 @@ class RotateLocate:
 
     def calculate_range(self, rotate_abs: int):
         """计算伸缩距离"""
-        return ((self.range_0_abs - rotate_abs) / self.single_rotate ) * 1.81 + self.range_offset
+        return ((self.range_0_abs - rotate_abs) / self.single_rotate ) * self.lead + self.range_offset
 
 
 def rotate_main(edge_rotate: EdgeS7Rotate, rotate_locate: RotateLocate):

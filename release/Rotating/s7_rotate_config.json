@@ -12,6 +12,7 @@
     },
     "calculation": {
         "single_rotate": 8192,
+        "lead": 1.81,
         "range_offset": 0,
         "range_0_abs": 329047
     }
