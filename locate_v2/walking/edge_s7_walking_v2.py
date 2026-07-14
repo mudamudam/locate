@@ -198,8 +198,12 @@ class EdgeS7Walk:
         self.dist_addr, self.dist_dtype = self._resolve_addr(raw_dist, 'int')
         # 角度输出控制：angle_enabled=true时才写入角度
         self.angle_enabled = out_cfg.get('angle_enabled', False)
-        raw_angle = out_cfg.get('angle', 138)
-        self.angle_addr, self.angle_dtype = self._resolve_addr(raw_angle, 'int')
+        raw_angle = out_cfg.get('angle')
+        if raw_angle:
+            self.angle_addr, self.angle_dtype = self._resolve_addr(raw_angle, 'int')
+        else:
+            self.angle_addr = 0
+            self.angle_dtype = 'int'
 
     # -------- 通用读写方法 --------
 

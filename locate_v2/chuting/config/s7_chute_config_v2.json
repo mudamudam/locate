@@ -4,21 +4,21 @@
         "rack": 0,
         "slot": 1
     },
-    "db_number": 30,
+    "db_number": 3,
 
     "operation_mode": "debug",
 
     "chute": {
-        "abs": {"address": 324, "dtype": "dword"}
+        "abs": {"address": 218, "dtype": "dword"}
     },
 
     "output": {
-        "db_number": 30,
-        "position": {"address": 144, "dtype": "int"}
+        "db_number": 4,
+        "position": {"address":2, "dtype": "int"}
     },
 
     "rfid": {
-        "enabled": true,
+        "enabled": false,
         "db_number": 30,
         "byte_addr": {"address": 328, "dtype": "int"},
         "mapping": {

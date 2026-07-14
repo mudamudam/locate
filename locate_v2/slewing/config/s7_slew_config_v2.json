@@ -1,0 +1,26 @@
+{
+    "plc": {
+        "ip": "191.166.11.2",
+        "rack": 0,
+        "slot": 1
+    },
+    "db_number": 3,
+
+    "operation_mode": "debug",
+
+    "slew": {
+        "abs": {"address": 226, "dtype": "dword"}
+    },
+
+    "output": {
+        "db_number": 4,
+        "slew_angle": {"address": 6, "dtype": "int"}
+    },
+
+    "calculation": {
+        "single_slew": 8192,
+        "lead_deg": 0.05,
+        "angle_offset": 0,
+        "abs0": 0
+    }
+}

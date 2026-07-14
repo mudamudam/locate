@@ -66,6 +66,11 @@ class SharedDataStore:
                 'input': {'raw_abs': 0, 'rfid_value': 0},
                 'output': {'position': 0.0},
             },
+            'slew': {
+                'enabled': services_cfg.get('slew_enabled', 0),
+                'input': {'raw_abs': 0},
+                'output': {'angle': 0.0},
+            },
         }
 
         # Fill with live data
@@ -85,6 +90,10 @@ class SharedDataStore:
             d = snapshot['chute']
             out['chute']['input'] = {'raw_abs': d.get('raw_abs', 0), 'rfid_value': d.get('rfid_value', 0)}
             out['chute']['output'] = {'position': d.get('position', 0)}
+        if 'slew' in snapshot:
+            d = snapshot['slew']
+            out['slew']['input'] = {'raw_abs': d.get('raw_abs', 0)}
+            out['slew']['output'] = {'angle': d.get('angle', 0)}
 
         return out
 

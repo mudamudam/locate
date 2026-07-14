@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-locate_main.py - Unified launcher for walking, rotating, lufting, and chute services.
+locate_main.py - Unified launcher for walking, rotating, lufting, chute, and slewing services.
 
 Global mode (from locate_v2/config.json):
   debug  : override all services to debug (print only, no DB write)
@@ -47,6 +47,10 @@ from lufting.edge_s7_lufting_v2 import (
 from chuting.edge_s7_chuting_v2 import (
     ChuteConfig, EdgeS7Chute, ChuteLocate,
     run_monitor as chute_monitor
+)
+from slewing.edge_s7_slewing_v2 import (
+    SlewConfig, EdgeS7Slew, SlewLocate,
+    run_monitor as slew_monitor
 )
 from S7_edge_communication import EdgeS7Comm, EdgeS7Communicator
 
@@ -186,6 +190,8 @@ def main():
          luft_monitor,    "lufting/config/s7_luft_config_v2.json",   0.5),
         ("CHUTE",  "chute_enabled",  ChuteConfig,  EdgeS7Chute,  ChuteLocate,
          chute_monitor,   "chuting/config/s7_chute_config_v2.json",  0.5),
+        ("SLEW",   "slew_enabled",   SlewConfig,   EdgeS7Slew,   SlewLocate,
+         slew_monitor,    "slewing/config/s7_slew_config_v2.json",   0.05),
     ]
 
     # Read service enable flags

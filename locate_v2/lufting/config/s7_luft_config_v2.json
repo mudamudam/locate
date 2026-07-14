@@ -4,19 +4,19 @@
         "rack": 0,
         "slot": 1
     },
-    "db_number": 30,
+    "db_number": 3,
 
     "operation_mode": "debug",
 
     "luft": {
-        "abs": {"address": 320, "dtype": "dword"},
-        "up_signal": {"address": {"byte": 30, "bit": 6}, "dtype": "bit"},
-        "down_signal": {"address": {"byte": 30, "bit": 7}, "dtype": "bit"}
+        "abs": {"address": 214, "dtype": "dword"},
+        "up_signal": {"address": {"byte": 154, "bit": 2}, "dtype": "bit"},
+        "down_signal": {"address": {"byte": 154, "bit": 3}, "dtype": "bit"}
     },
 
     "output": {
-        "db_number": 30,
-        "angle": {"address": 142, "dtype": "int"}
+        "db_number": 4,
+        "angle": {"address": 0, "dtype": "int"}
     },
 
     "rfid": {

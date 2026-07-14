@@ -11,7 +11,8 @@
         "walk_enabled": 1,
         "rotate_enabled": 1,
         "luft_enabled": 1,
-        "chute_enabled": 1
+        "chute_enabled": 1,
+        "slew_enabled": 1
     },
 
     "output": {

@@ -4,25 +4,25 @@
         "rack": 0,
         "slot": 1
     },
-    "db_number": 30,
+    "db_number": 3,
 
     "operation_mode": "debug",
 
     "track_mode": "straight",
 
     "output": {
-        "db_number": 30,
-        "distance": {"address": 138, "dtype": "int"},
-        "angle": {"address": 138, "dtype": "int"},
+        "db_number": 4,
+        "distance": {"address": 8, "dtype": "int"},
+        "angle": {"address": 100, "dtype": "int"},
         "angle_enabled": false
     },
 
     "walk": {
-        "abs": {"address": 312, "dtype": "dword"}
+        "abs": {"address": 230, "dtype": "dword"}
     },
 
     "rfid": {
-        "enabled": true,
+        "enabled": false,
         "db_number": 30,
         "byte_addr": {"address": 328, "dtype": "int"},
         "mapping": {
