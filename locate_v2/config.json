@@ -2,8 +2,21 @@
     "global_mode": "normal",
 
     "plc": {
-        "ip": "191.166.13.10",
+        "ip": "191.166.11.2",
         "rack": 0,
         "slot": 1
+    },
+
+    "services": {
+        "walk_enabled": 1,
+        "rotate_enabled": 1,
+        "luft_enabled": 1,
+        "chute_enabled": 1
+    },
+
+    "output": {
+        "enabled": true,
+        "json_path": "output/position_data.json",
+        "interval": 1.0
     }
 }

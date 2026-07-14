@@ -9,6 +9,7 @@ import os
 import struct
 import threading
 from typing import Union, List, Tuple, Optional
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 
 # snap7 类型定义 - 使用兼容的方式
 try:
@@ -113,6 +114,9 @@ class ConfigLoader:
 class EdgeS7Comm:
     """西门子 S7 通信客户端"""
 
+    # Shared thread pool for timed operations
+    _executor = ThreadPoolExecutor(max_workers=8, thread_name_prefix='s7io')
+
     def __init__(self, ip_address: str, rack: int = 0, slot: int = 1, timeout: int = 5):
         if not SNMP7_AVAILABLE:
             raise ImportError("snap7 library is not available. Please install python-snap7.")
@@ -143,6 +147,13 @@ class EdgeS7Comm:
 
                 self.client = snap7.client.Client()
                 self.client.set_connection_params(self.ip_address, self.rack, self.slot)
+                # Set timeout params on the snap7 client (milliseconds)
+                try:
+                    self.client.set_param(snap7.types.Params.PingTimeout, max(5000, self.timeout * 1000))
+                    self.client.set_param(snap7.types.Params.SendTimeout, max(2000, self.timeout * 1000))
+                    self.client.set_param(snap7.types.Params.RecvTimeout, max(2000, self.timeout * 1000))
+                except Exception:
+                    pass  # some snap7 versions may not support these params
                 self.client.connect(self.ip_address, self.rack, self.slot)
                 self._is_connected = True
                 print(f"[S7] Connected to {self.ip_address} (Rack:{self.rack}, Slot:{self.slot})")
@@ -199,8 +210,13 @@ class EdgeS7Comm:
 
         try:
             area_type = area_map.get(area.upper(), snap7_types.Areas.DB)
-            data = self.client.read_area(area_type, db_number, start, size)
+            future = self._executor.submit(self.client.read_area, area_type, db_number, start, size)
+            data = future.result(timeout=max(3, self.timeout))
             return data
+        except FutureTimeout:
+            print(f"[S7] Read area timed out (>{max(3, self.timeout)}s)")
+            self._is_connected = False
+            return None
         except Exception as e:
             print(f"[S7] Read area failed: {e}")
             self._is_connected = False
@@ -221,6 +237,18 @@ class EdgeS7Comm:
         }
 
         try:
+            area_type = area_map.get(area.upper(), snap7_types.Areas.DB)
+            future = self._executor.submit(self.client.write_area, area_type, db_number, start, data)
+            future.result(timeout=max(3, self.timeout))
+            return True
+        except FutureTimeout:
+            print(f"[S7] Write area timed out (>{max(3, self.timeout)}s)")
+            self._is_connected = False
+            return False
+        except Exception as e:
+            print(f"[S7] Write area failed: {e}")
+            self._is_connected = False
+            return False
             area_type = area_map.get(area.upper(), snap7_types.Areas.DB)
             self.client.write_area(area_type, db_number, start, data)
             return True

@@ -195,8 +195,10 @@ class EdgeS7Walk:
         out_cfg = config.get_output_config()
         self.output_db = out_cfg.get('db_number', 30)
         raw_dist = out_cfg.get('distance', 138)
-        raw_angle = out_cfg.get('angle', 138)
         self.dist_addr, self.dist_dtype = self._resolve_addr(raw_dist, 'int')
+        # 角度输出控制：angle_enabled=true时才写入角度
+        self.angle_enabled = out_cfg.get('angle_enabled', False)
+        raw_angle = out_cfg.get('angle', 138)
         self.angle_addr, self.angle_dtype = self._resolve_addr(raw_angle, 'int')
 
     # -------- 通用读写方法 --------
@@ -251,7 +253,9 @@ class EdgeS7Walk:
             return False
 
     def write_angle(self, value) -> bool:
-        """将行走角度写入DB块（数据类型由配置决定）"""
+        """将行走角度写入DB块（仅当 angle_enabled=true 时写入）"""
+        if not self.angle_enabled:
+            return False
         try:
             ok = self._write_typed('DB', self.output_db,
                                    self.angle_addr, self.angle_dtype, value)
@@ -268,7 +272,7 @@ class EdgeS7Walk:
             'value': dist_val, 'dtype': self.dist_dtype,
             'addr': f"DB{self.output_db}.{self.dist_addr}", 'success': ok
         }
-        if angle is not None:
+        if angle is not None and self.angle_enabled:
             angle_val = int(angle)
             ok = self.write_angle(angle_val)
             write_log['angle'] = {
@@ -341,7 +345,10 @@ class WalkLocate:
     def calculate(self, walk_abs: int, rfid_value: int = 0) -> dict:
         """
         主计算入口：RFID校准 + 根据轨道模式计算距离/角度
+        """
+        self._last_abs = walk_abs  # store raw value for output
 
+        """
         参数:
             walk_abs: 绝对值编码器当前值
             rfid_value: RFID磁钉值（0表示未检测到磁钉）
@@ -431,6 +438,7 @@ class WalkLocate:
                        angle: Optional[float] = None) -> dict:
         """统一格式化返回结果"""
         result = {
+            'raw_abs': getattr(self, '_last_abs', 0),
             'distance': round(distance, 4),
             'rfid_distance': round(self.current_rfid_distance, 4),
             'rfid_value': rfid_value,

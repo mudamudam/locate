@@ -50,6 +50,8 @@ from chuting.edge_s7_chuting_v2 import (
 )
 from S7_edge_communication import EdgeS7Comm, EdgeS7Communicator
 
+from output_manager import SharedDataStore, StoreUpdatingLogger, OutputManager
+
 
 RUNNING = True
 
@@ -94,7 +96,7 @@ def check_plc_connection(plc_cfg: dict, retries: int = 3, delay: int = 2):
 
 
 def start_service(name, config_cls, edge_cls, locate_cls,
-                  monitor_fn, config_rel_path, interval):
+                  monitor_fn, config_rel_path, interval, data_store):
     """
     Start a single positioning service in its own thread.
 
@@ -136,7 +138,7 @@ def start_service(name, config_cls, edge_cls, locate_cls,
     edge_inst = edge_cls(com, config)
     locate_inst = locate_cls(config)
     log_dir = os.path.join(os.path.dirname(config_file), 'logs')
-    log_writer = BaseLog(log_dir)
+    log_writer = StoreUpdatingLogger(name, BaseLog(log_dir), data_store)
 
     # Delegate to the module's own run_monitor (has its own while loop)
     monitor_fn(edge_inst, locate_inst, log_writer, interval)
@@ -173,22 +175,40 @@ def main():
     plc_cfg = SHARED_CFG.get('plc', {})
     check_plc_connection(plc_cfg, retries=3, delay=2)
 
-    # Service definitions: (name, config_cls, edge_cls, locate_cls,
+    # Service definitions: (name, enable_key, config_cls, edge_cls, locate_cls,
     #                       monitor_fn, config_rel_path, interval)
     services = [
-        ("WALK",   WalkConfig,   EdgeS7Walk,   WalkLocate,
+        ("WALK",   "walk_enabled",   WalkConfig,   EdgeS7Walk,   WalkLocate,
          walk_monitor,    "walking/config/s7_walk_config_v2.json",   0.05),
-        ("ROTATE", RotateConfig, EdgeS7Rotate, RotateLocate,
+        ("ROTATE", "rotate_enabled", RotateConfig, EdgeS7Rotate, RotateLocate,
          rotate_monitor,  "rotating/config/s7_rotate_config_v2.json", 0.5),
-        ("LUFT",   LuftConfig,   EdgeS7Luft,   LuftLocate,
+        ("LUFT",   "luft_enabled",   LuftConfig,   EdgeS7Luft,   LuftLocate,
          luft_monitor,    "lufting/config/s7_luft_config_v2.json",   0.5),
-        ("CHUTE",  ChuteConfig,  EdgeS7Chute,  ChuteLocate,
+        ("CHUTE",  "chute_enabled",  ChuteConfig,  EdgeS7Chute,  ChuteLocate,
          chute_monitor,   "chuting/config/s7_chute_config_v2.json",  0.5),
     ]
 
+    # Read service enable flags
+    svc_cfg = SHARED_CFG.get('services', {})
+
+    # ── Shared data store & output manager ────────────────────────────
+    data_store = SharedDataStore()
+    out_cfg = SHARED_CFG.get('output', {})
+    if out_cfg.get('enabled', False):
+        json_path = os.path.join(current_dir, out_cfg.get('json_path', 'output/position_data.json'))
+        out_mgr = OutputManager(data_store, svc_cfg,
+                                json_path=json_path,
+                                interval=out_cfg.get('interval', 1.0))
+        out_mgr.start()
+
     threads = []
     for svc in services:
-        t = threading.Thread(target=start_service, args=svc, daemon=True)
+        name, enable_key = svc[0], svc[1]
+        enabled = svc_cfg.get(enable_key, 1)
+        if not enabled:
+            print(f"[MAIN] {name} disabled (skip)")
+            continue
+        t = threading.Thread(target=start_service, args=(*svc[2:], data_store), daemon=True)
         t.start()
         threads.append(t)
 

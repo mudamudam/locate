@@ -1,6 +1,6 @@
 {
     "plc": {
-        "ip": "191.166.13.10",
+        "ip": "191.166.11.2",
         "rack": 0,
         "slot": 1
     },
@@ -13,7 +13,8 @@
     "output": {
         "db_number": 30,
         "distance": {"address": 138, "dtype": "int"},
-        "angle": {"address": 138, "dtype": "int"}
+        "angle": {"address": 138, "dtype": "int"},
+        "angle_enabled": false
     },
 
     "walk": {
